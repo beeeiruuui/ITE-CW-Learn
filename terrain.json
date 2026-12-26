@@ -1,0 +1,17 @@
+{
+  "platforms": [
+    {"x": 3, "z": 0, "width": 1.8, "depth": 3, "height": 0.8, "glow": "#39d6b4"},
+    {"x": 6.5, "z": 0, "width": 3, "depth": 4, "height": 1.6, "glow": "#5cffe0"},
+    {"x": -3, "z": 0, "width": 1.8, "depth": 3, "height": 0.8, "glow": "#8f6fe0"},
+    {"x": -5.8, "z": 0, "width": 1.8, "depth": 3, "height": 1.6, "glow": "#9c7ce8"},
+    {"x": -8.6, "z": 0, "width": 1.8, "depth": 3, "height": 2.4, "glow": "#b092f2"},
+    {"x": -11.4, "z": 0, "width": 2.4, "depth": 4, "height": 3.2, "glow": "#c9aaff"},
+    {"x": 0, "z": -7, "width": 4, "depth": 3, "height": 0.8, "glow": "#5aa6ff"},
+    {"x": 6.2, "z": 8, "width": 1.8, "depth": 3, "height": 0.8, "glow": "#ff6fae"},
+    {"x": 9, "z": 8, "width": 3, "depth": 4, "height": 1.6, "glow": "#ff8fc2"},
+    {"x": -3.4, "z": -8, "width": 1.8, "depth": 3, "height": 0.8, "glow": "#ffcf4d"},
+    {"x": -6.2, "z": -8, "width": 1.8, "depth": 3, "height": 1.6, "glow": "#ffd766"},
+    {"x": -9, "z": -8, "width": 3, "depth": 4, "height": 2.4, "glow": "#ffe08a"}
+  ],
+  "orbs": [[0, 0, 7], [7, 1.6, 0], [-11.4, 3.2, 0], [0, 0.8, -7], [9, 1.6, 8], [-9, 2.4, -8]]
+}
