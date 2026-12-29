@@ -262,6 +262,7 @@ function startArena() {
   gameShell(`LEVEL ${currentLevel.id} · ${currentLevel.title}`, "Defeat a boss to answer a question.");
   arena = new Arena(document.querySelector(".arena-wrap"), {
     skinColor: ITEMS[state.skin].color,
+    shipSprite: `./assets/ship_${state.skin}.png`,
     touch: isTouch,
     onNormalKill: (count) => { awardNormalKillPoints(count); renderKillHud(count, arena.bossKills); renderPointsHud(count, arena.bossKills); },
     onBossDefeated: () => showBossQuestion(),

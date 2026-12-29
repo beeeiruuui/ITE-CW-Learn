@@ -19,6 +19,9 @@ const BOSS_HP = 5;
 const BOSS_SPEED = 70;
 const BOSS_RADIUS = 36;
 
+const ENEMY_SPRITE_PATHS = ["./assets/enemy1.png", "./assets/enemy2.png", "./assets/enemy3.png"];
+const BOSS_SPRITE_PATHS = ["./assets/boss1.png", "./assets/boss2.png", "./assets/boss3.png"];
+
 function rand(min, max) {
   return min + Math.random() * (max - min);
 }
@@ -94,10 +97,14 @@ export class Arena {
 
     if (opts.touch) this.buildTouchControls();
 
-    this.sprites = {ship: null, enemy: null, boss: null};
-    loadSprite("./assets/ship.png").then((sprite) => { this.sprites.ship = sprite; });
-    loadSprite("./assets/enemy.png").then((sprite) => { this.sprites.enemy = sprite; });
-    loadSprite("./assets/boss.png").then((sprite) => { this.sprites.boss = sprite; });
+    this.sprites = {
+      ship: null,
+      enemies: ENEMY_SPRITE_PATHS.map(() => null),
+      bosses: BOSS_SPRITE_PATHS.map(() => null),
+    };
+    loadSprite(opts.shipSprite || "./assets/ship_teal.png").then((sprite) => { this.sprites.ship = sprite; });
+    ENEMY_SPRITE_PATHS.forEach((path, i) => { loadSprite(path).then((sprite) => { this.sprites.enemies[i] = sprite; }); });
+    BOSS_SPRITE_PATHS.forEach((path, i) => { loadSprite(path).then((sprite) => { this.sprites.bosses[i] = sprite; }); });
 
     this.lastTime = performance.now();
     this.loopHandle = requestAnimationFrame((t) => this.loop(t));
@@ -175,6 +182,7 @@ export class Arena {
       y: -NORMAL_RADIUS,
       r: NORMAL_RADIUS,
       speed: rand(NORMAL_SPEED_MIN, NORMAL_SPEED_MAX),
+      spriteIndex: Math.floor(Math.random() * ENEMY_SPRITE_PATHS.length),
     });
   }
 
@@ -187,6 +195,7 @@ export class Arena {
       maxHp: BOSS_HP,
       dir: 1,
       settled: false,
+      spriteIndex: Math.floor(Math.random() * BOSS_SPRITE_PATHS.length),
     };
   }
 
@@ -342,9 +351,10 @@ export class Arena {
     });
 
     this.enemies.forEach((enemy) => {
-      if (this.sprites.enemy) {
+      const sprite = this.sprites.enemies[enemy.spriteIndex];
+      if (sprite) {
         const w = enemy.r * 2.6;
-        ctx.drawImage(this.sprites.enemy, enemy.x - w / 2, enemy.y - w / 2, w, w);
+        ctx.drawImage(sprite, enemy.x - w / 2, enemy.y - w / 2, w, w);
       } else {
         ctx.fillStyle = "#ff6b6b";
         ctx.beginPath();
@@ -355,9 +365,10 @@ export class Arena {
 
     if (this.boss) {
       const boss = this.boss;
-      if (this.sprites.boss) {
+      const sprite = this.sprites.bosses[boss.spriteIndex];
+      if (sprite) {
         const w = boss.r * 2.5;
-        ctx.drawImage(this.sprites.boss, boss.x - w / 2, boss.y - w / 2, w, w);
+        ctx.drawImage(sprite, boss.x - w / 2, boss.y - w / 2, w, w);
       } else {
         ctx.fillStyle = "#b453ff";
         ctx.beginPath();
