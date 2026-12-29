@@ -23,6 +23,43 @@ function rand(min, max) {
   return min + Math.random() * (max - min);
 }
 
+// Loads a sprite image and strips its flat backdrop color (generated art
+// sometimes comes back on black, sometimes on white) so it composites
+// cleanly over the arena's dark sky gradient. Resolves to null on failure
+// so callers can fall back to a plain drawn shape.
+function loadSprite(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const off = document.createElement("canvas");
+      off.width = img.naturalWidth;
+      off.height = img.naturalHeight;
+      const octx = off.getContext("2d");
+      octx.drawImage(img, 0, 0);
+      const imageData = octx.getImageData(0, 0, off.width, off.height);
+      const pixels = imageData.data;
+      const corners = [
+        0,
+        (off.width - 1) * 4,
+        (off.height - 1) * off.width * 4,
+        ((off.height - 1) * off.width + off.width - 1) * 4,
+      ];
+      let br = 0, bg = 0, bb = 0;
+      corners.forEach((i) => { br += pixels[i]; bg += pixels[i + 1]; bb += pixels[i + 2]; });
+      br /= corners.length; bg /= corners.length; bb /= corners.length;
+      const threshold = 44;
+      for (let i = 0; i < pixels.length; i += 4) {
+        const dr = pixels[i] - br, dg = pixels[i + 1] - bg, db = pixels[i + 2] - bb;
+        if (Math.sqrt(dr * dr + dg * dg + db * db) < threshold) pixels[i + 3] = 0;
+      }
+      octx.putImageData(imageData, 0, 0);
+      resolve(off);
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 export class Arena {
   constructor(container, opts) {
     this.opts = opts;
@@ -56,6 +93,11 @@ export class Arena {
     window.addEventListener("keyup", this.keyupHandler);
 
     if (opts.touch) this.buildTouchControls();
+
+    this.sprites = {ship: null, enemy: null, boss: null};
+    loadSprite("./assets/ship.png").then((sprite) => { this.sprites.ship = sprite; });
+    loadSprite("./assets/enemy.png").then((sprite) => { this.sprites.enemy = sprite; });
+    loadSprite("./assets/boss.png").then((sprite) => { this.sprites.boss = sprite; });
 
     this.lastTime = performance.now();
     this.loopHandle = requestAnimationFrame((t) => this.loop(t));
@@ -281,32 +323,47 @@ export class Arena {
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-    ctx.fillStyle = this.opts.skinColor || "#53e9c2";
-    ctx.beginPath();
-    ctx.moveTo(this.player.x, PLAYER_Y - 20);
-    ctx.lineTo(this.player.x - PLAYER_HALF_W, PLAYER_Y + 16);
-    ctx.lineTo(this.player.x + PLAYER_HALF_W, PLAYER_Y + 16);
-    ctx.closePath();
-    ctx.fill();
+    if (this.sprites.ship) {
+      const w = PLAYER_HALF_W * 3.2;
+      ctx.drawImage(this.sprites.ship, this.player.x - w / 2, PLAYER_Y - w * 0.62, w, w);
+    } else {
+      ctx.fillStyle = this.opts.skinColor || "#53e9c2";
+      ctx.beginPath();
+      ctx.moveTo(this.player.x, PLAYER_Y - 20);
+      ctx.lineTo(this.player.x - PLAYER_HALF_W, PLAYER_Y + 16);
+      ctx.lineTo(this.player.x + PLAYER_HALF_W, PLAYER_Y + 16);
+      ctx.closePath();
+      ctx.fill();
+    }
 
     ctx.fillStyle = "#fff0b3";
     this.bullets.forEach((bullet) => {
       ctx.fillRect(bullet.x - 2, bullet.y - 7, 4, 14);
     });
 
-    ctx.fillStyle = "#ff6b6b";
     this.enemies.forEach((enemy) => {
-      ctx.beginPath();
-      ctx.arc(enemy.x, enemy.y, enemy.r, 0, Math.PI * 2);
-      ctx.fill();
+      if (this.sprites.enemy) {
+        const w = enemy.r * 2.6;
+        ctx.drawImage(this.sprites.enemy, enemy.x - w / 2, enemy.y - w / 2, w, w);
+      } else {
+        ctx.fillStyle = "#ff6b6b";
+        ctx.beginPath();
+        ctx.arc(enemy.x, enemy.y, enemy.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
     });
 
     if (this.boss) {
       const boss = this.boss;
-      ctx.fillStyle = "#b453ff";
-      ctx.beginPath();
-      ctx.arc(boss.x, boss.y, boss.r, 0, Math.PI * 2);
-      ctx.fill();
+      if (this.sprites.boss) {
+        const w = boss.r * 2.5;
+        ctx.drawImage(this.sprites.boss, boss.x - w / 2, boss.y - w / 2, w, w);
+      } else {
+        ctx.fillStyle = "#b453ff";
+        ctx.beginPath();
+        ctx.arc(boss.x, boss.y, boss.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
       const barWidth = 120;
       const barX = boss.x - barWidth / 2;
       const barY = boss.y - boss.r - 18;
