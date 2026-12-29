@@ -19,8 +19,8 @@ const BOSS_HP = 5;
 const BOSS_SPEED = 70;
 const BOSS_RADIUS = 36;
 
-const ENEMY_SPRITE_PATHS = ["./assets/enemy1.png", "./assets/enemy2.png", "./assets/enemy3.png"];
-const BOSS_SPRITE_PATHS = ["./assets/boss1.png", "./assets/boss2.png", "./assets/boss3.png"];
+const ENEMY_SPRITE_PATHS = ["./assets/enemy1.png", "./assets/enemy2.png", "./assets/enemy3.png", "./assets/enemy4.png", "./assets/enemy5.png"];
+const BOSS_SPRITE_PATHS = ["./assets/boss1.png", "./assets/boss2.png", "./assets/boss3.png", "./assets/boss4.png", "./assets/boss5.png"];
 
 function rand(min, max) {
   return min + Math.random() * (max - min);

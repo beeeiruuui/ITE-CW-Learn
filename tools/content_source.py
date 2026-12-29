@@ -125,4 +125,6 @@ ITEMS = {
     "teal": {"name": "Teal Starcraft", "kind": "skin", "price": 0, "color": "#53e9c2"},
     "violet": {"name": "Violet Starcraft", "kind": "skin", "price": 4, "color": "#b18cff"},
     "sunset": {"name": "Sunset Starcraft", "kind": "skin", "price": 5, "color": "#ffad70"},
+    "crimson": {"name": "Crimson Starcraft", "kind": "skin", "price": 7, "color": "#ff4d4d"},
+    "emerald": {"name": "Emerald Starcraft", "kind": "skin", "price": 8, "color": "#49d17a"},
 }

@@ -461,5 +461,17 @@ export const ITEMS = {
     "kind": "skin",
     "price": 5,
     "color": "#ffad70"
+  },
+  "crimson": {
+    "name": "Crimson Starcraft",
+    "kind": "skin",
+    "price": 7,
+    "color": "#ff4d4d"
+  },
+  "emerald": {
+    "name": "Emerald Starcraft",
+    "kind": "skin",
+    "price": 8,
+    "color": "#49d17a"
   }
 };
