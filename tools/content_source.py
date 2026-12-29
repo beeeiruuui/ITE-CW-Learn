@@ -122,7 +122,7 @@ LEVELS = [
 ]
 
 ITEMS = {
-    "teal": {"name": "Teal Suit", "kind": "skin", "price": 0, "color": "#53e9c2"},
-    "violet": {"name": "Violet Suit", "kind": "skin", "price": 4, "color": "#b18cff"},
-    "sunset": {"name": "Sunset Suit", "kind": "skin", "price": 5, "color": "#ffad70"},
+    "teal": {"name": "Teal Starcraft", "kind": "skin", "price": 0, "color": "#53e9c2"},
+    "violet": {"name": "Violet Starcraft", "kind": "skin", "price": 4, "color": "#b18cff"},
+    "sunset": {"name": "Sunset Starcraft", "kind": "skin", "price": 5, "color": "#ffad70"},
 }

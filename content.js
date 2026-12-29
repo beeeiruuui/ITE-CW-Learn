@@ -445,19 +445,19 @@ export const LEVELS = [
 ];
 export const ITEMS = {
   "teal": {
-    "name": "Teal Suit",
+    "name": "Teal Starcraft",
     "kind": "skin",
     "price": 0,
     "color": "#53e9c2"
   },
   "violet": {
-    "name": "Violet Suit",
+    "name": "Violet Starcraft",
     "kind": "skin",
     "price": 4,
     "color": "#b18cff"
   },
   "sunset": {
-    "name": "Sunset Suit",
+    "name": "Sunset Starcraft",
     "kind": "skin",
     "price": 5,
     "color": "#ffad70"

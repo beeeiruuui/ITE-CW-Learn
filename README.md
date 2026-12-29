@@ -1,54 +1,85 @@
-# Orb Academy (static, GitHub Pages edition)
+# Orb Academy: Boss Rush
 
-A no-sign-up version of Orb Academy: the same 3D study game — notes, a colorful
-parkour arena, orb questions and a skin shop — but with **no server, no
-accounts, and no database**. Everything runs in the browser and is designed to
-be hosted for free on **GitHub Pages**.
+A static, no-login study game for C1 Green Electronics: a 2D auto-fire,
+dodge-and-shoot arcade shooter inspired by Mobile Legends' "Starfall
+Breakout" mini-game, where defeating bosses asks quiz questions.
 
-This is a separate, static sibling of the full `orb-academy` project (which
-has accounts, live classmate presence and a teacher dashboard, and needs a
-real server). Use whichever fits your situation; this folder is entirely
-self-contained and does not depend on the other one at runtime.
+This is a **replacement** for this repo's earlier 3D parkour-arena version of
+Orb Academy. The previous game is preserved outside this repo (a full backup
+copy lives at `ITE-CW-Learn-parkour-backup` next to this project on disk, and
+in a separate `ITE-CW-BossRush` working copy used during development).
 
-## What's different from the full version
+## How it plays
 
-- **No login or sign-up.** Students just open the site and optionally type a
-  display name.
-- **No cross-device or teacher-visible progress.** Progress (orbs, scores,
-  completed levels, owned skins) is saved with the browser's `localStorage`,
-  on that one device/browser only. Clearing browser data, using a different
-  browser, or switching devices starts fresh. There is no way for a teacher
-  to see live or aggregated student progress in this version.
-- **No live classmates.** Without a server there are no WebSockets, so
-  students study solo; they do not see each other's avatars.
-- **No admin dashboard, no password reset, no rate limiting.** None of these
-  need to exist without accounts.
-- **Answers are hashed, not hidden.** Grading has to happen in the browser,
-  so the quiz data shipped to students must be enough to grade itself. Each
-  question stores a SHA-256 hash of `level:question:correctChoice:salt`
-  instead of the plain correct index, so casually reading `content.js` does
-  not reveal the answer. This is **not real security** — a student who opens
-  browser dev tools could hash each of the 2–3 choices themselves in seconds
-  and find the match. There is no way to fully prevent this without a server
-  that grades answers itself.
+1. **Notes first.** Read the level's notes before you're allowed into the
+   arena.
+2. **Auto-fire shooter.** Your starcraft fires upward automatically; you only
+   control left/right movement (arrow keys / A-D, or on-screen buttons on
+   touch devices) to dodge.
+3. **Normal meteors** die in one hit and are worth 1 point each the first
+   time you reach that kill count for a level.
+4. **Bosses** spawn periodically. Defeating one pauses the game and asks a
+   quiz question, picked at random from the level's questions you haven't
+   yet answered correctly:
+   - **Correct** → banked for good (2 points), and the question will never
+     be asked again for that level.
+   - **Wrong** → the question goes back into the pool and may be asked again
+     (shuffled) after your next boss kill.
+5. **3 lives**, lost only when a meteor or boss actually touches your ship
+   (not from wrong answers).
+6. **Levels never "complete."** The question bank can always grow later, so
+   each level is an endless high-score mode: keep playing to answer more
+   questions correctly and beat your previous best. The next level unlocks
+   once this one's lifetime correct-answer count reaches
+   `UNLOCK_THRESHOLD` (5), independent of how many questions that level
+   actually has.
+7. **Dying** (0 lives) ends the run early and shows a tally of that attempt;
+   any points already banked during the run are kept, and you can try again
+   for a higher score.
 
-## Deploying to GitHub Pages
+## Scoring model
 
-1. Create a new GitHub repository (or use an existing one).
-2. Copy the contents of this folder (`index.html`, `style.css`, `app.js`,
-   `game.js`, `content.js`, `terrain.json`, `vendor/`) to the repo root, or to
-   a `docs/` folder if you prefer.
-3. Push to GitHub.
-4. In the repo's **Settings → Pages**, set the source to the branch/folder
-   you used.
-5. GitHub will publish it at `https://<username>.github.io/<repo-name>/`.
+Points are **cumulative and permanent per level**, never per single run:
 
-No build step, no server, no environment variables. It's just static files.
+- Each level tracks which questions have ever been answered correctly
+  (`answers`, permanent — a question leaves the pool for good once answered
+  correctly), the best normal-kill count ever reached in one run
+  (`bestNormalKills`), and the best number of correctly-answered bosses
+  reached in one run (`bestBossCorrect`, shown in the UI as "X / ∞ questions
+  answered (best run)").
+- `answers` and `bestNormalKills` only ever go up, so a new attempt can only
+  add points for progress beyond what was already earned — it can't
+  "re-earn" something from a previous attempt, and quitting mid-run keeps
+  whatever was already banked.
+- Once every question currently in a level's content has been answered
+  correctly at least once, bosses still spawn and die on defeat — they just
+  don't ask a question anymore (there's nothing left to ask) until more
+  questions are added to that level's content later.
 
-## Editing the study content
+## Architecture
 
-Don't hand-edit `content.js` — it's generated, and hand-editing it would
-either break the answer hashes or require you to compute them yourself.
+- **No server, no accounts, no database.** Everything runs in the browser
+  and is hosted for free on GitHub Pages.
+- Progress (points, skins, per-level answers/best runs) is saved with the
+  browser's `localStorage`, on that one device/browser only, under the key
+  `orb-academy-bossrush-v1`.
+- **Engine**: a small custom 2D `<canvas>` shooter (`arena.js`).
+- **Answers are hashed, not hidden.** Each question stores a SHA-256 hash of
+  `level:question:correctChoice:salt` instead of the plain correct index, so
+  casually reading `content.js` does not reveal the answer. This is **not
+  real security** — a student who opens browser dev tools could hash each of
+  the 2-3 choices themselves in seconds and find the match.
+
+## Local preview
+
+```
+python -m http.server 8000
+```
+
+Then open `http://127.0.0.1:8000/`. Needs a local server (not a `file://`
+URL) because of ES module `import`s.
+
+## Editing study content
 
 1. Edit `tools/content_source.py` (plain Python, plaintext correct answers —
    this file is a local editing aid and is never shipped to students).
@@ -56,30 +87,17 @@ either break the answer hashes or require you to compute them yourself.
 3. This regenerates `content.js` with fresh SHA-256 hashes.
 4. Commit and push both files.
 
-You need any Python 3 installed locally to run that one command; nothing
-server-side is required to actually host or play the game.
+## Deploying to GitHub Pages
 
-## Local preview
+Already deployed: push to this repo's `main` branch and GitHub Pages
+publishes it automatically (no build step). `.nojekyll` is already present
+so files are served as-is.
 
-Because this uses ES module `import`s, open it through a local web server
-rather than a `file://` URL (`import` is blocked under `file://` in most
-browsers). For example, from this folder:
+## Known rough edges
 
-```
-python -m http.server 8000
-```
-
-Then open `http://127.0.0.1:8000/`.
-
-## Teacher notes
-
-The study notes are concise adaptations of the supplied screenshots, not
-legal advice or a replacement for the source material. The source's diesel
-calculation labels approximately 2,461 kg as tonnes; the level uses
-approximately 2.46 tonnes CO2e instead. The source also labels N2O as NO2 in
-that example. The screenshots describe historical requirements and figures;
-check current regulations before using them as current legal guidance.
-
-Because there is no teacher-visible tracking in this version, if you need to
-see what a student has done, you would need to ask them to show you their
-own hub screen on their device.
+- Difficulty (spawn rate, enemy speed, boss hit points, kills-per-boss) is a
+  first pass and not yet tuned with real students.
+- No sound effects or animations beyond basic shapes.
+- The canvas is a fixed logical resolution (480×640) scaled by CSS; it has
+  not been tuned for very small or very wide phone screens beyond basic
+  responsiveness.
