@@ -78,3 +78,5 @@ Suggestions are welcome, including clearer explanations, corrected study materia
 ## License
 
 No license file is currently included. Please contact the maintainers before reusing or redistributing the project.
+
+Copyright © 2026 Mike9631. All rights reserved.
