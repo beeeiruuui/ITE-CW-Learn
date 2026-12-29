@@ -62,6 +62,106 @@ export const LEVELS = [
         ],
         "hash": "3ba7ea9c41b6edad4c5c78a17d35ca9ea810f2432b57b3384df79bc0aa5dcdc0",
         "explanation": "Green electronics favors environmentally responsible materials and processes."
+      },
+      {
+        "prompt": "Which stage is part of a product's life considered by green electronics?",
+        "choices": [
+          "Manufacture",
+          "Marketing",
+          "Advertising"
+        ],
+        "hash": "0092353709ec5779ad6eea1e0293aab07abc02bebef4d19d5c17702942723d72",
+        "explanation": "Design, manufacture, use and disposal are all considered."
+      },
+      {
+        "prompt": "Which of these is one of green electronics' key ideas?",
+        "choices": [
+          "Energy efficiency",
+          "Faster shipping",
+          "Lower product quality"
+        ],
+        "hash": "6df23a1b7c3e4b5d1d857a985add7d4253433ef3246c5bcf4c4597af9715e2ef",
+        "explanation": "Energy efficiency is one of the key ideas, alongside conserving resources and responsible materials."
+      },
+      {
+        "prompt": "Which comes first in a linear economy?",
+        "choices": [
+          "Take",
+          "Dispose",
+          "Repair"
+        ],
+        "hash": "e3e9554dc081904c49802b5dd4dd0dc08c8e45a13092725a879920c6f36d5b7a",
+        "explanation": "A linear economy follows take, make, use and dispose, in that order."
+      },
+      {
+        "prompt": "Which comes last in a linear economy?",
+        "choices": [
+          "Make",
+          "Use",
+          "Dispose"
+        ],
+        "hash": "3a7e303bb06241ce29df82e2cd36e2586d1df875edd24b044a1f8c08b5e911fd",
+        "explanation": "A linear economy ends with dispose, after take, make and use."
+      },
+      {
+        "prompt": "Which action is part of a circular economy?",
+        "choices": [
+          "Repair",
+          "Discard immediately",
+          "Ignore recycling"
+        ],
+        "hash": "fb62c898038772da86b1055adab76868d76368ed1abb173366c5d64ab6084fb4",
+        "explanation": "A circular economy keeps materials in use through reuse, repair, remaking and recycling."
+      },
+      {
+        "prompt": "What is 'remaking' an example of in a circular economy?",
+        "choices": [
+          "Keeping materials in use",
+          "Wasting materials",
+          "A step in a linear economy"
+        ],
+        "hash": "a39101c448404a4316895ac63bc9a4b1f9627e36ea7108486fbdc9e7f797686f",
+        "explanation": "Remaking, like reuse, repair and recycling, keeps materials in use."
+      },
+      {
+        "prompt": "Which of these is a key idea in green electronics?",
+        "choices": [
+          "Conserving resources",
+          "Using more packaging",
+          "Shortening product life"
+        ],
+        "hash": "92596025df6227da774850d5e4012f80e64e5d161f70c667123d92cecc2eb903",
+        "explanation": "Conserving resources is one of the key ideas in green electronics."
+      },
+      {
+        "prompt": "Which best fits 'environmentally responsible materials and processes'?",
+        "choices": [
+          "A key idea in green electronics design",
+          "A marketing slogan",
+          "A step unrelated to design"
+        ],
+        "hash": "d663ed14f12499f726a009c968d95ddebd1871e6c2dd8c137401a53cb5fd2a35",
+        "explanation": "This is one of the key ideas behind green electronics."
+      },
+      {
+        "prompt": "Which type of economy keeps materials in use longer?",
+        "choices": [
+          "A circular economy",
+          "A linear economy",
+          "Neither"
+        ],
+        "hash": "99af191b04894d75f6910762c7c4797de44154db9b41f099237f17d8addfdc63",
+        "explanation": "A circular economy keeps materials in use through reuse, repair, remaking and recycling."
+      },
+      {
+        "prompt": "Which word describes using a product again instead of throwing it away?",
+        "choices": [
+          "Reuse",
+          "Dispose",
+          "Take"
+        ],
+        "hash": "f0346ad49cc04eb4ac258e3b0e765b0f95d51263881ff3bfb833e8a12485cc1a",
+        "explanation": "Reuse is one of the actions in a circular economy."
       }
     ]
   },
@@ -122,6 +222,66 @@ export const LEVELS = [
         ],
         "hash": "db7baacd40ec561ac6f9f1f8448ddaf508eb7b0e70f1220cb5cde74632b3fcf9",
         "explanation": "City in Nature focuses on integrating nature into the city."
+      },
+      {
+        "prompt": "Which pillar encourages less waste and more sustainable everyday choices?",
+        "choices": [
+          "Sustainable Living",
+          "City in Nature",
+          "Energy Reset"
+        ],
+        "hash": "3cecbd2c8367fa43cab2ea860012c0f90bfc40e34e1756eb17376a040294720d",
+        "explanation": "Sustainable Living encourages less waste and more sustainable everyday choices."
+      },
+      {
+        "prompt": "What year does Singapore's Green Plan in this course target?",
+        "choices": [
+          "2030",
+          "2025",
+          "2050"
+        ],
+        "hash": "4034ffae8ec9b597b3a30213eb7ddfdfba398a23d8fd648628395805e5cf544d",
+        "explanation": "The course discusses the Green Plan 2030."
+      },
+      {
+        "prompt": "Which of these is one of the five pillars?",
+        "choices": [
+          "City in Nature",
+          "Unlimited Waste Zone",
+          "Disposable Living"
+        ],
+        "hash": "0355d1549e24310d716a99bb43d555e2e9574b0e3943458154f0f0479ff74f7e",
+        "explanation": "City in Nature is one of the five pillars of the Green Plan."
+      },
+      {
+        "prompt": "Besides minimizing waste, how else can green electronics support the plan?",
+        "choices": [
+          "Improving energy efficiency",
+          "Decreasing energy efficiency",
+          "Ignoring emissions"
+        ],
+        "hash": "9bb6204966ceee415f9750b1294fa17cdc24877ecdd06f44329746cc8040e796",
+        "explanation": "Green electronics supports the plan by reducing emissions, improving energy efficiency and minimizing waste."
+      },
+      {
+        "prompt": "Which of these is a way green electronics supports the Green Plan?",
+        "choices": [
+          "Reducing carbon emissions",
+          "Increasing carbon emissions",
+          "Ignoring sustainability"
+        ],
+        "hash": "57ae4b423ea021e106f21d605d906869f684bc90e6253ebe8eaebcd67f7fd424",
+        "explanation": "Reducing carbon emissions is one way green electronics supports the plan."
+      },
+      {
+        "prompt": "City in Nature and Sustainable Living are both examples of what?",
+        "choices": [
+          "Pillars of the Green Plan",
+          "Restricted substances",
+          "WEEE requirements"
+        ],
+        "hash": "2d6d59c3771b5a5b69b9333e0cfa46e65f198601eeb587cab1469f91ab62e036",
+        "explanation": "Both are among the five pillars of the Green Plan."
       }
     ]
   },
@@ -196,6 +356,96 @@ export const LEVELS = [
         ],
         "hash": "21b8fbb60654223543f7ec92a61c1c819cda26af5947b2658671d2c649243cf5",
         "explanation": "SF6 has a GWP of 23,500, far higher than methane (28) or CO2 (1)."
+      },
+      {
+        "prompt": "Which gas has a GWP of 28 in the AR5 table used here?",
+        "choices": [
+          "Methane",
+          "N2O",
+          "SF6"
+        ],
+        "hash": "25216dadc899c9f990e0eef86b3671fbdc254e459d41d06c5d965ed7fdc7e06c",
+        "explanation": "Methane has a GWP of 28 in the source's AR5 table."
+      },
+      {
+        "prompt": "Which gas has a GWP of 265 in the AR5 table used here?",
+        "choices": [
+          "N2O",
+          "CO2",
+          "Methane"
+        ],
+        "hash": "c9598fed354aba614d54d2b0394e8fc26f5af5397e77e24237d828950cdaf024",
+        "explanation": "N2O has a GWP of 265 in the source's AR5 table."
+      },
+      {
+        "prompt": "Electricity generation needed to produce a device is an example of:",
+        "choices": [
+          "An indirect emission",
+          "A direct emission",
+          "A recycled material"
+        ],
+        "hash": "bcb633ea59bd181f87b00871d661332a5ca9b7970c3ddc254132c46c6d4942e8",
+        "explanation": "Electricity generation for production can cause indirect emissions."
+      },
+      {
+        "prompt": "In the example, how many kg of HFC-23 are used in total per year across 10 units?",
+        "choices": [
+          "10 kg",
+          "100 kg",
+          "1 kg"
+        ],
+        "hash": "d1593620a1987771db1037ff795f2f6c6d8d4b5b631aeec83afe53b87364ba25",
+        "explanation": "10 units each need 0.5 kg twice a year: 10 x 0.5 x 2 = 10 kg."
+      },
+      {
+        "prompt": "Using GWP 11,700 and emission factor 1, what is the CO2e for 0.01 tonnes of HFC-23 in the example?",
+        "choices": [
+          "117 tonnes CO2e",
+          "11.7 tonnes CO2e",
+          "1,170 tonnes CO2e"
+        ],
+        "hash": "08aca233a5cb625fe057265dced14df2f76fae3f55b5e4c84ac1485446802af0",
+        "explanation": "0.01 tonnes x emission factor 1 x GWP 11,700 = 117 tonnes CO2e."
+      },
+      {
+        "prompt": "What is the diesel distance and consumption used in the example?",
+        "choices": [
+          "2,200 km at 0.35 kg/km",
+          "770 km at 2.2 kg/km",
+          "350 km at 2.2 kg/km"
+        ],
+        "hash": "96d7c74d5a174370410c864946ba070769c81d00006a174c817d3a8fa450dc97",
+        "explanation": "The example uses 2,200 km at 0.35 kg/km, giving 770 kg."
+      },
+      {
+        "prompt": "What mistake does the source make when labeling the diesel result?",
+        "choices": [
+          "It labels kilograms as tonnes",
+          "It uses the wrong gas",
+          "It forgets to include methane"
+        ],
+        "hash": "669d6f6275f2da1dbd4c200812c05d5e9d6461164b140bc8b2c88c28f5313197",
+        "explanation": "The source's 'tonne' label for about 2,461 kg is a unit error."
+      },
+      {
+        "prompt": "What does 'net-zero CO2' mean?",
+        "choices": [
+          "Human-caused CO2 emissions are balanced by human removals over a period",
+          "No CO2 is ever produced",
+          "All industries are banned"
+        ],
+        "hash": "0af800a4a94bd0568a79f3a463d0e5c4628d4e518edba7a103979e92de17f5ed",
+        "explanation": "Net-zero CO2 means human-caused emissions are balanced by human removals over a specified period."
+      },
+      {
+        "prompt": "Roughly what is diesel's net calorific value stated in the source?",
+        "choices": [
+          "About 43 TJ per Gg",
+          "About 4.3 TJ per Gg",
+          "About 430 TJ per Gg"
+        ],
+        "hash": "1c2404db58c4561936c334acf2e1c8846d74b1c4d1ab55ac63c14fefd2adf3ad",
+        "explanation": "The source states diesel's net calorific value as about 43 TJ per Gg."
       }
     ]
   },
@@ -257,6 +507,66 @@ export const LEVELS = [
         ],
         "hash": "ead9de140491aa1483efc27f835302d99eae425a88517cd7c8da9eb87b1e03bb",
         "explanation": "Reuse, proper collection and responsible recycling help recover resources and reduce pollution."
+      },
+      {
+        "prompt": "Which of these is an example of e-waste mentioned in the notes?",
+        "choices": [
+          "A discarded phone",
+          "A glass bottle",
+          "A cardboard box"
+        ],
+        "hash": "a9b95d2e97288825680b25b7febade81ee783fc1510436983dec26724d00e5db",
+        "explanation": "Phones, computers and appliances are examples of e-waste."
+      },
+      {
+        "prompt": "Which type of material can be recovered from e-waste?",
+        "choices": [
+          "Precious metals and rare earth elements",
+          "Only plastic",
+          "Only glass"
+        ],
+        "hash": "80e4c9aa0805834f59a07b1cab285a93d058b49c6ef6d00e8e8b123e6e7ab059",
+        "explanation": "Discarding devices without recovering materials wastes scarce resources like precious metals and rare earth elements."
+      },
+      {
+        "prompt": "Besides lead and cadmium, which other toxic substance is mentioned as a risk?",
+        "choices": [
+          "Mercury",
+          "Calcium",
+          "Potassium"
+        ],
+        "hash": "e2af8d8c0ce3db8a76214a4ea50a2f42f7eb9e9a6a8b7bd2912a111381008f85",
+        "explanation": "Lead, mercury and cadmium are mentioned as toxic substances from improper disposal."
+      },
+      {
+        "prompt": "What can toxic substances from improper e-waste disposal harm?",
+        "choices": [
+          "Human health",
+          "Only furniture",
+          "Only clothing"
+        ],
+        "hash": "0b49617aa9aac5fecf904d369e6405e759f23f86fa2bd9e83dd90fe37f999380",
+        "explanation": "Toxic substances can contaminate soil and water and harm health."
+      },
+      {
+        "prompt": "Which of the following helps recover resources from e-waste?",
+        "choices": [
+          "Proper collection",
+          "Burning in open fires",
+          "Illegal dumping"
+        ],
+        "hash": "e2c0e67df81868b2e02aac79abee936c59d6a8872efaf3aad12e57550addde29",
+        "explanation": "Reuse, proper collection and responsible recycling help recover resources."
+      },
+      {
+        "prompt": "Precious metals and rare earth elements found in e-waste are considered:",
+        "choices": [
+          "Scarce resources worth recovering",
+          "Worthless materials",
+          "Unlimited resources"
+        ],
+        "hash": "3b6bc5413b9ac7531f87a440293c91b09d2b096453bc0ff971fd0d7c965182ce",
+        "explanation": "These materials are scarce, so recovering them avoids wasting resources."
       }
     ]
   },
@@ -317,6 +627,26 @@ export const LEVELS = [
         ],
         "hash": "88c111b00bafff2f3f277753812c897c96daac3ad449351c614f10abc4165618",
         "explanation": "Designing for safe recycling and recovery helps reduce landfill e-waste."
+      },
+      {
+        "prompt": "Which region is the WEEE Directive from, per the notes?",
+        "choices": [
+          "The EU",
+          "ASEAN",
+          "The UN"
+        ],
+        "hash": "718cf2f282ed917cf81182b95d23f1b50c77cebb80f4f3fccd5fcb0a8fa371b5",
+        "explanation": "The notes describe the EU WEEE Directive."
+      },
+      {
+        "prompt": "Alongside recycling and reuse, which other action does WEEE encourage?",
+        "choices": [
+          "Recovery",
+          "Banning disposal entirely",
+          "Ignoring producers"
+        ],
+        "hash": "c330f30ff8c678dca5dd4ae759b7fd9daf0b731aca5bb9c0668aae8f3f81abba",
+        "explanation": "WEEE encourages collection, recycling, recovery and reuse."
       }
     ]
   },
@@ -378,6 +708,66 @@ export const LEVELS = [
         ],
         "hash": "b51a265901b93da9515665639e67008454cb46e110b137dcb5660ffe3975baa3",
         "explanation": "The course table gives a 0.1% limit for five listed substances, and 0.01% for cadmium."
+      },
+      {
+        "prompt": "Which substance, besides lead, mercury and cadmium, is restricted under EU RoHS?",
+        "choices": [
+          "Hexavalent chromium",
+          "Copper",
+          "Aluminum"
+        ],
+        "hash": "3041a8fed2c0ee261b8d948a9a2af301e0de589f0dd87f521bb6be7d89b9b55f",
+        "explanation": "Hexavalent chromium, PBB, PBDE and four phthalates are also listed under EU RoHS."
+      },
+      {
+        "prompt": "PBB and PBDE are examples of:",
+        "choices": [
+          "Substances restricted under EU RoHS",
+          "Recyclable metals",
+          "Approved packaging materials"
+        ],
+        "hash": "cd34056be8cfdf67a312e71aa9a31edab94c454a2d80380bf0db7923b179d4db",
+        "explanation": "PBB and PBDE are among the substances listed under EU RoHS."
+      },
+      {
+        "prompt": "How many phthalates are listed under EU RoHS in the notes?",
+        "choices": [
+          "Four",
+          "Two",
+          "Six"
+        ],
+        "hash": "d25c713ca7b1faef53506ec1856b70b8baa6938ab260f12133e5b7ad8124e531",
+        "explanation": "The notes list four phthalates under EU RoHS."
+      },
+      {
+        "prompt": "How many substances does Singapore's RoHS table regulate, per the notes?",
+        "choices": [
+          "Six",
+          "Three",
+          "Ten"
+        ],
+        "hash": "b7507a2d4964a9afdb4d9ffb6c498fc629d80327f355bede05520c09b8def86a",
+        "explanation": "The course's Singapore RoHS table lists six regulated substances."
+      },
+      {
+        "prompt": "Which substance has a stricter (lower) weight limit than the other five in Singapore's RoHS table?",
+        "choices": [
+          "Cadmium",
+          "Lead",
+          "Mercury"
+        ],
+        "hash": "2acb7e902a9313c5b3be461a7aa5d7efd1b59e509150a9e2080fba9cc495a0dd",
+        "explanation": "Cadmium's limit is 0.01%, stricter than the 0.1% limit for the other five."
+      },
+      {
+        "prompt": "What is the purpose of RoHS, in one sentence?",
+        "choices": [
+          "To protect people and the environment by restricting hazardous substances",
+          "To increase hazardous material use",
+          "To regulate food safety"
+        ],
+        "hash": "583417be97030306f0349fee557e0c8d4cf046e6753da9f1ba7b4bcd5378c312",
+        "explanation": "RoHS restricts specified hazardous substances to protect people and the environment."
       }
     ]
   },
@@ -439,6 +829,66 @@ export const LEVELS = [
         ],
         "hash": "a17900f766b6451fbe0c3d3fd46d2fea3d150be8a9f23b630eb94a2e8e632005",
         "explanation": "The source describes collection through e-waste bins, collection drives and take-back services."
+      },
+      {
+        "prompt": "What is the first step in ISO 14001's cycle, per the notes?",
+        "choices": [
+          "Environmental policy",
+          "Management review",
+          "Continuous improvement"
+        ],
+        "hash": "142ca56bdc0db96287302e12588cb13ef75f12ff82f34417da799fa2dc1ad740",
+        "explanation": "The cycle begins with environmental policy, then planning, implementation, checking and corrective action, management review and continuous improvement."
+      },
+      {
+        "prompt": "Which step comes right before 'checking and corrective action' in the cycle?",
+        "choices": [
+          "Implementation",
+          "Planning",
+          "Management review"
+        ],
+        "hash": "c55c3812c50e5cca127c3151f38f79bd570d0f6aa61cd002ac130d65567c9cd3",
+        "explanation": "The order is policy, planning, implementation, checking and corrective action, management review, continuous improvement."
+      },
+      {
+        "prompt": "What does continuous improvement refer to in ISO 14001's cycle?",
+        "choices": [
+          "An ongoing part of the EMS cycle",
+          "A one-time step done only once",
+          "Something unrelated to the EMS"
+        ],
+        "hash": "1e095482ae71cba4c860d997f26ce3810e063e7b225c9d485538fbcd8537214c",
+        "explanation": "Continuous improvement is part of the ongoing environmental management system cycle."
+      },
+      {
+        "prompt": "Under Singapore's EPR system, who is responsible for regulated products at end of life?",
+        "choices": [
+          "Producers",
+          "Only end users",
+          "Only waste collectors"
+        ],
+        "hash": "57548a3992b2b8e922f15adf47b7133cd98a969ed575be9e3d3695dadf8fde41",
+        "explanation": "Singapore's extended producer responsibility system places responsibility on producers."
+      },
+      {
+        "prompt": "Which of these is a method of e-waste collection mentioned, besides bins and drives?",
+        "choices": [
+          "Retailer or producer take-back services",
+          "Mailing devices overseas unsorted",
+          "No collection at all"
+        ],
+        "hash": "555dc5b93b6871cbac386755cf7a348cd93bf871d98aaa26f7752b80edef0993",
+        "explanation": "The source describes e-waste bins, collection drives and applicable retailer or producer take-back services."
+      },
+      {
+        "prompt": "What does EPR require of producers?",
+        "choices": [
+          "Managing regulated products at end of life",
+          "Ignoring products once sold",
+          "Managing only packaging"
+        ],
+        "hash": "8f8c60a21a2a7adcb5f42703d9736cd022bb2409c05b049321681e6e6e0290d4",
+        "explanation": "Extended producer responsibility places responsibility on producers for managing regulated products at end of life."
       }
     ]
   }
