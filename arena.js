@@ -285,14 +285,19 @@ export class Arena {
 
     this.bullets = this.bullets.filter((bullet) => !bullet.dead);
 
-    // Enemies reaching the player's row only hurt if they actually overlap
-    // the player; otherwise they were successfully dodged and just vanish.
+    // Enemies crossing the player's row only hurt if they actually overlap
+    // the player; otherwise they were successfully dodged and keep flying
+    // past until they fully exit the bottom of the screen.
     for (const enemy of this.enemies) {
       if (enemy.dead) continue;
-      if (enemy.y + enemy.r >= PLAYER_Y - 14) {
-        enemy.dead = true;
-        if (Math.abs(enemy.x - this.player.x) < enemy.r + PLAYER_HALF_W) this.loseLife();
+      if (!enemy.passedPlayer && enemy.y + enemy.r >= PLAYER_Y - 14) {
+        enemy.passedPlayer = true;
+        if (Math.abs(enemy.x - this.player.x) < enemy.r + PLAYER_HALF_W) {
+          enemy.dead = true;
+          this.loseLife();
+        }
       }
+      if (enemy.y - enemy.r > HEIGHT) enemy.dead = true;
     }
     this.enemies = this.enemies.filter((enemy) => !enemy.dead);
 
