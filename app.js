@@ -227,7 +227,7 @@ function overlay(title, text, buttons) {
   document.querySelector(".overlay")?.remove();
   const el = document.createElement("section");
   el.className = "overlay";
-  el.innerHTML = `<div class="dialog" role="dialog" aria-modal="true"><div class="eyebrow">Orb Academy · Boss Rush</div><h2>${h(title)}</h2><p class="muted">${h(text)}</p>${buttons}</div>`;
+  el.innerHTML = `<div class="dialog" role="dialog" aria-modal="true"><div class="eyebrow">CW Learn · Boss Rush</div><h2>${h(title)}</h2><p class="muted">${h(text)}</p>${buttons}</div>`;
   document.body.append(el);
   el.querySelector("button")?.focus();
 }
